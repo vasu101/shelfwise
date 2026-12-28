@@ -20,7 +20,7 @@ Versions below reflect the checked-in Maven and npm manifests/lockfile, plus the
 | React DOM | 19.3.1 | `web/package-lock.json` |
 | Vite | 8.4.5 | `web/package-lock.json` |
 | Tailwind CSS | 4.3.5 | `web/package-lock.json` |
-| TypeScript | 6.0.3 | `web/package-lock.json` |
+| TypeScript | 5.9.3 | `web/package-lock.json` |
 
 ## Build tools
 
@@ -39,5 +39,6 @@ The npm package versions in the tables are the installed, lockfile-resolved vers
 - Node 26 and npm 12 satisfy this checkout's Vite 8 toolchain. CI is configured for Node 26.
 - React and React DOM are both 19.3.1. The installed `dexie-react-hooks` is 4.4.0 and the plan requires React 19 compatibility.
 - Spring Boot 4.2.1 resolves the execution plan's open question about the Boot 4.1/4.2 GA minor. Springdoc is explicitly pinned to 3.2.1.
+- TypeScript is pinned to 5.9.3 because `openapi-typescript` 7.13.0 declares a TypeScript `^5.x` peer dependency.
 - PostgreSQL is 17 in local Compose; Testcontainers integration is expected to use PostgreSQL 17 as specified by the execution plan.
 - Playwright is installed as a development dependency, but this checkout does not yet contain `playwright.config.ts` or E2E specs. E2E is not wired into CI until those files exist.
