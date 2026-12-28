@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --background: oklch(0.985 0.006 95);
+  --foreground: oklch(0.22 0.02 150);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.02 150);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.02 150);
+  --primary: oklch(0.48 0.11 155);
+  --primary-foreground: oklch(0.985 0.01 95);
+  --secondary: oklch(0.955 0.008 95);
+  --secondary-foreground: oklch(0.22 0.02 150);
+  --muted: oklch(0.955 0.008 95);
+  --muted-foreground: oklch(0.50 0.02 150);
+  --accent: oklch(0.955 0.008 95);
+  --accent-foreground: oklch(0.22 0.02 150);
+  --destructive: oklch(0.56 0.19 25);
+  --border: oklch(0.91 0.01 95);
+  --input: oklch(0.91 0.01 95);
+  --ring: oklch(0.48 0.11 155);
+  --fresh: oklch(0.62 0.13 150);
+  --soon: oklch(0.80 0.14 85);
+  --today: oklch(0.70 0.16 55);
+  --expired: oklch(0.57 0.19 25);
+  --chart-1: var(--primary);
+  --chart-2: var(--destructive);
+  --chart-3: var(--soon);
+  --chart-4: var(--muted-foreground);
+  --radius: 0.75rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.18 0.012 160);
+  --foreground: oklch(0.95 0.01 95);
+  --card: oklch(0.22 0.014 160);
+  --card-foreground: oklch(0.95 0.01 95);
+  --popover: oklch(0.22 0.014 160);
+  --popover-foreground: oklch(0.95 0.01 95);
+  --primary: oklch(0.74 0.12 155);
+  --primary-foreground: oklch(0.18 0.012 160);
+  --secondary: oklch(0.26 0.012 160);
+  --secondary-foreground: oklch(0.95 0.01 95);
+  --muted: oklch(0.26 0.012 160);
+  --muted-foreground: oklch(0.72 0.015 150);
+  --accent: oklch(0.26 0.012 160);
+  --accent-foreground: oklch(0.95 0.01 95);
+  --destructive: oklch(0.66 0.18 25);
+  --border: oklch(0.30 0.012 160);
+  --input: oklch(0.30 0.012 160);
+  --ring: oklch(0.74 0.12 155);
+  --fresh: oklch(0.70 0.13 150);
+  --soon: oklch(0.80 0.13 85);
+  --today: oklch(0.74 0.15 55);
+  --expired: oklch(0.66 0.18 25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: oklch(0.18 0.012 160);
+    --foreground: oklch(0.95 0.01 95);
+    --card: oklch(0.22 0.014 160);
+    --card-foreground: oklch(0.95 0.01 95);
+    --popover: oklch(0.22 0.014 160);
+    --popover-foreground: oklch(0.95 0.01 95);
+    --primary: oklch(0.74 0.12 155);
+    --primary-foreground: oklch(0.18 0.012 160);
+    --secondary: oklch(0.26 0.012 160);
+    --secondary-foreground: oklch(0.95 0.01 95);
+    --muted: oklch(0.26 0.012 160);
+    --muted-foreground: oklch(0.72 0.015 150);
+    --accent: oklch(0.26 0.012 160);
+    --accent-foreground: oklch(0.95 0.01 95);
+    --destructive: oklch(0.66 0.18 25);
+    --border: oklch(0.30 0.012 160);
+    --input: oklch(0.30 0.012 160);
+    --ring: oklch(0.74 0.12 155);
+    --fresh: oklch(0.70 0.13 150);
+    --soon: oklch(0.80 0.13 85);
+    --today: oklch(0.74 0.15 55);
+    --expired: oklch(0.66 0.18 25);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Inter Variable", Inter, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

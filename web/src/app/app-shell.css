@@ -1,0 +1,240 @@
+.app-shell {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: var(--background);
+}
+
+.app-rail {
+  display: none;
+}
+
+.app-workspace {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: var(--foreground);
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sync-status {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 0 10px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.sync-status svg {
+  flex: 0 0 auto;
+}
+
+.sync-status span {
+  display: none;
+}
+
+.icon-button {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--muted-foreground);
+}
+
+.icon-button:hover,
+.icon-button--active {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.app-content {
+  width: 100%;
+  flex: 1;
+  padding: 16px;
+}
+
+.app-content__inner {
+  width: 100%;
+  max-width: 1120px;
+  min-height: 100%;
+  margin: 0 auto;
+}
+
+.route-frame,
+.screen-canvas {
+  min-height: calc(100dvh - 72px - 82px - 32px);
+}
+
+.app-nav--bottom {
+  position: sticky;
+  z-index: 10;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 94%, transparent);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  backdrop-filter: blur(16px);
+}
+
+.app-nav--rail {
+  display: none;
+}
+
+.app-nav__link {
+  display: flex;
+  min-width: 44px;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.2;
+  transition:
+    background-color 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.app-nav--bottom .app-nav__link {
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 2px;
+}
+
+.app-nav__link:hover,
+.app-nav__link--active {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.app-nav__link--active {
+  color: var(--primary);
+}
+
+.app-nav__icon {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+}
+
+.app-brand {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  color: var(--foreground);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.app-brand__mark {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+
+  .app-rail {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100dvh;
+    flex-direction: column;
+    gap: 34px;
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+  }
+
+  .app-workspace {
+    min-height: 100dvh;
+  }
+
+  .app-header {
+    min-height: 84px;
+    padding: 16px 24px;
+  }
+
+  .app-header h1 {
+    font-size: 32px;
+  }
+
+  .sync-status span {
+    display: inline;
+  }
+
+  .app-content {
+    padding: 24px;
+  }
+
+  .app-nav--bottom {
+    display: none;
+  }
+
+  .app-nav--rail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .app-nav--rail .app-nav__link {
+    justify-content: flex-start;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .route-frame,
+  .screen-canvas {
+    min-height: calc(100dvh - 132px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-content {
+    padding: 32px;
+  }
+}
