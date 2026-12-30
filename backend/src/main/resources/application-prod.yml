@@ -1,0 +1,7 @@
+server:
+  # Render terminates TLS and sets X-Forwarded-*; trust those headers only here.
+  forward-headers-strategy: framework
+logging:
+  structured:
+    format:
+      console: ecs

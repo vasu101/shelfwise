@@ -20,6 +20,22 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/{app,components,features}/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/lib/api/client'],
+              message: 'Components use lib/db or a query, not the API client.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['src/components/ui/**/*.{ts,tsx}'],
     rules: {
       'react-refresh/only-export-components': 'off',
