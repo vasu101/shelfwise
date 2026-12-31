@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: shelfwise
+  datasource:
+    hikari:
+      maximum-pool-size: 5
+server:
+  port: ${PORT:8080}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: false
+# The API description is published by the dev profile only (docs/02 §7).
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

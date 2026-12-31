@@ -21,6 +21,9 @@ Versions below reflect the checked-in Maven and npm manifests/lockfile, plus the
 | Vite | 8.4.5 | `web/package-lock.json` |
 | Tailwind CSS | 4.3.5 | `web/package-lock.json` |
 | TypeScript | 5.9.3 | `web/package-lock.json` |
+| React Router | 7.18.8 | `web/package-lock.json` |
+| TanStack Query | 5.108.9 | `web/package-lock.json` |
+| Dexie | 4.4.7 | `web/package-lock.json` |
 
 ## Build tools
 
@@ -41,4 +44,4 @@ The npm package versions in the tables are the installed, lockfile-resolved vers
 - Spring Boot 4.2.1 resolves the execution plan's open question about the Boot 4.1/4.2 GA minor. Springdoc is explicitly pinned to 3.2.1.
 - TypeScript is pinned to 5.9.3 because `openapi-typescript` 7.13.0 declares a TypeScript `^5.x` peer dependency.
 - PostgreSQL is 17 in local Compose; Testcontainers integration is expected to use PostgreSQL 17 as specified by the execution plan.
-- Playwright is installed as a development dependency, but this checkout does not yet contain `playwright.config.ts` or E2E specs. E2E is not wired into CI until those files exist.
+- Playwright runs from `web/playwright.config.ts` against the specs in `web/e2e/`, locally and in the `e2e` CI job.

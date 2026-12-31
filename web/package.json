@@ -7,6 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "test": "vitest run",
+    "check": "tsc -b && eslint . && vitest run",
+    "e2e": "playwright test",
+    "api:types": "openapi-typescript http://localhost:8080/v3/api-docs -o src/lib/api/schema.gen.ts",
     "preview": "vite preview"
   },
   "dependencies": {

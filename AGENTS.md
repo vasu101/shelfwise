@@ -2,16 +2,18 @@
 
 ## Project Structure
 
-`docs/` contains the approved product brief, architecture, UI specification, and execution plan. Read the relevant sections before changing product behavior. `backend/` is the Spring Boot/Maven scaffold; `web/` is the React/Vite scaffold. The current app is an initial setup baseline, not yet the feature-complete Shelfwise product described by the specs.
+`docs/` contains the approved product brief, architecture, UI specification, and execution plan. Read the relevant sections before changing product behavior. `backend/` is the Spring Boot/Maven application; `web/` is the React/Vite client. Milestone M1 (catalog, pantry and quick add in guest mode) is implemented; Today, List, Insights and Settings are empty routes until their milestones in `docs/04_CODEX_EXECUTION_PLAN.md` §8.
 
 ## Development Commands
 
 - `cd backend && ./mvnw -q verify` — compile and run backend tests. Testcontainers requires an accessible Docker daemon.
 - `cd web && npm run dev` — start the Vite development server.
 - `cd web && npm run build` — type-check and build the frontend.
-- `cd web && npm run lint` — run ESLint.
+- `cd web && npm run check` — type-check, lint, and run the Vitest suite.
+- `cd web && npm run e2e` — run Playwright. Needs the backend on `:8080`; starts Vite if it isn't running.
+- `cd web && npm run api:types` — regenerate API types from the backend running with the `dev` profile.
 
-The frontend does not yet have the planned `check` or `api:types` scripts. Playwright configuration and E2E specs are also not present yet; add them before wiring E2E into CI.
+CI runs the backend, frontend and E2E checks and fails when `schema.gen.ts` is out of date.
 
 ## Coding and Testing
 

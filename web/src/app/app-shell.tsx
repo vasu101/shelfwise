@@ -7,8 +7,16 @@ import {
   ShoppingBasket,
   Sun,
 } from 'lucide-react'
-import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import { NavLink, Outlet, useLocation } from 'react-router'
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useReducedMotion,
+} from 'motion/react'
+import { NavLink, useLocation, useOutlet } from 'react-router'
+import { useOpenFailure } from '@/lib/db/use-open-database'
+import { DURATION, EASE } from '@/lib/motion'
+import { ScreenErrorBoundary } from './screen-error-boundary'
 
 const tabs = [
   { label: 'Today', to: '/today', Icon: Sun },
@@ -36,19 +44,40 @@ function PrimaryNavigation({ placement }: { placement: 'rail' | 'bottom' }) {
           className={({ isActive }) =>
             `app-nav__link${isActive ? ' app-nav__link--active' : ''}`
           }
-          end
           to={to}
         >
-          <Icon aria-hidden="true" className="app-nav__icon" strokeWidth={1.8} />
-          <span>{label}</span>
+          {({ isActive }) => (
+            <>
+              {isActive && (
+                <motion.span
+                  className="app-nav__pill"
+                  layoutId={`nav-pill-${placement}`}
+                  transition={{ duration: DURATION.base, ease: EASE }}
+                />
+              )}
+              <Icon
+                aria-hidden="true"
+                className="app-nav__icon"
+                strokeWidth={1.8}
+              />
+              <span>{label}</span>
+            </>
+          )}
         </NavLink>
       ))}
     </nav>
   )
 }
 
+/** Header, navigation and the current screen, which cross-fades between tabs. */
 export function AppShell() {
   const location = useLocation()
+  // An element, not <Outlet />: the screen that fades out keeps its own element,
+  // whereas <Outlet /> would render the new screen inside the old frame too.
+  const outlet = useOutlet()
+  const reducedMotion = useReducedMotion()
+  const rise = reducedMotion ? 0 : 6
+  const openFailure = useOpenFailure()
   const title = getTitle(location.pathname)
 
   return (
@@ -68,10 +97,16 @@ export function AppShell() {
           <header className="app-header">
             <h1>{title}</h1>
             <div className="app-header__actions">
-              <span aria-label="Saved on this device" className="sync-status">
-                <HardDrive aria-hidden="true" size={17} strokeWidth={1.8} />
-                <span>Saved on this device</span>
-              </span>
+              {!openFailure && (
+                <span
+                  aria-label="Saved on this device"
+                  className="sync-status"
+                  role="img"
+                >
+                  <HardDrive aria-hidden="true" size={17} strokeWidth={1.8} />
+                  <span>Saved on this device</span>
+                </span>
+              )}
               <NavLink
                 aria-label="Settings"
                 className={({ isActive }) =>
@@ -91,12 +126,15 @@ export function AppShell() {
                 <motion.div
                   animate={{ opacity: 1, y: 0 }}
                   className="route-frame"
-                  exit={{ opacity: 0, y: -6 }}
-                  initial={{ opacity: 0, y: 6 }}
-                  key={location.pathname}
-                  transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+                  exit={{ opacity: 0, y: -rise }}
+                  initial={{ opacity: 0, y: rise }}
+                  key={location.pathname.split('/')[1]}
+                  transition={{
+                    duration: reducedMotion ? DURATION.fast : DURATION.base,
+                    ease: EASE,
+                  }}
                 >
-                  <Outlet />
+                  <ScreenErrorBoundary>{outlet}</ScreenErrorBoundary>
                 </motion.div>
               </AnimatePresence>
             </div>
