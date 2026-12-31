@@ -9,9 +9,11 @@
 - `cd backend && ./mvnw -q verify` — compile and run backend tests. Testcontainers requires an accessible Docker daemon.
 - `cd web && npm run dev` — start the Vite development server.
 - `cd web && npm run build` — type-check and build the frontend.
-- `cd web && npm run lint` — run ESLint.
+- `cd web && npm run check` — type-check, lint, and run the Vitest suite.
+- `cd web && npm run e2e` — run Playwright. Needs the backend on `:8080`; starts Vite if it isn't running.
+- `cd web && npm run api:types` — regenerate API types from the backend running with the `dev` profile.
 
-The frontend does not yet have the planned `check` or `api:types` scripts. Playwright configuration and E2E specs are also not present yet; add them before wiring E2E into CI.
+E2E is not wired into CI yet.
 
 ## Coding and Testing
 

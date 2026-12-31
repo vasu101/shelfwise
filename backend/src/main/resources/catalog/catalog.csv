@@ -1,0 +1,230 @@
+id,name,aliases,category,default_location,pantry_days,fridge_days,freezer_days,opened_days,source,source_ref
+milk,Milk,doodh|cow milk|buffalo milk|toned milk,DAIRY,FRIDGE,,5,30,2,MANUAL,
+uht-milk,UHT milk (carton),tetra pack milk|long life milk,DAIRY,PANTRY,180,,,5,FOODKEEPER,644
+milk-powder,Milk powder,dried milk|dairy whitener,DAIRY,PANTRY,1095,,,90,FOODKEEPER,465
+condensed-milk,Condensed milk,mithai mate|sweetened condensed milk,DAIRY,PANTRY,360,,,4,FOODKEEPER,383
+curd,Curd,dahi|plain yogurt|yoghurt|yogurt,DAIRY,FRIDGE,,7,30,,FOODKEEPER,33
+greek-yogurt,Greek yogurt,hung curd|strained yogurt|chakka,DAIRY,FRIDGE,,7,30,,FOODKEEPER,33
+flavoured-yogurt,Flavoured yogurt,fruit yogurt,DAIRY,FRIDGE,,7,30,,FOODKEEPER,33
+buttermilk,Buttermilk,chaas|mattha|chaach,DAIRY,FRIDGE,,5,,2,MANUAL,
+lassi,Lassi,sweet lassi,DAIRY,FRIDGE,,4,,1,MANUAL,
+paneer,Paneer,cottage cheese block|indian cottage cheese,DAIRY,FRIDGE,,5,60,2,MANUAL,
+khoya,Khoya,mawa|khoa,DAIRY,FRIDGE,,3,30,2,MANUAL,
+butter,Butter,makhan|table butter,DAIRY,FRIDGE,,30,180,,FOODKEEPER,1
+white-butter,White butter (homemade),safed makhan|loni,DAIRY,FRIDGE,,7,60,,MANUAL,
+ghee,Ghee,clarified butter|desi ghee,DAIRY,PANTRY,180,365,,,FOODKEEPER,649
+cream,Fresh cream,malai|whipping cream|heavy cream,DAIRY,FRIDGE,,7,90,,FOODKEEPER,15
+sour-cream,Sour cream,,DAIRY,FRIDGE,,10,,5,MANUAL,
+cheddar-cheese,Cheddar cheese,hard cheese|cheese block|gouda,DAIRY,FRIDGE,,180,180,21,FOODKEEPER,3
+cheese-slices,Cheese slices,processed cheese|cheese singles,DAIRY,FRIDGE,,21,,,FOODKEEPER,6
+mozzarella,Mozzarella,pizza cheese,DAIRY,FRIDGE,,14,90,5,MANUAL,
+parmesan,Parmesan,parmigiano|grated parmesan,DAIRY,FRIDGE,,180,180,21,FOODKEEPER,3
+feta,Feta,,DAIRY,FRIDGE,,21,,5,MANUAL,
+cream-cheese,Cream cheese,,DAIRY,FRIDGE,,14,,,FOODKEEPER,10
+ricotta,Ricotta,,DAIRY,FRIDGE,,14,,7,FOODKEEPER,490
+shrikhand,Shrikhand,amrakhand,DAIRY,FRIDGE,,7,,3,MANUAL,
+eggs,Eggs,anda|ande|hen eggs,DAIRY,FRIDGE,,21,,,FOODKEEPER,21
+apples,Apples,seb|saib|apple,FRUIT,FRIDGE,21,28,240,,FOODKEEPER,248
+bananas,Bananas,kela|banana,FRUIT,PANTRY,3,5,60,,MANUAL,
+mangoes,Mangoes,aam|mango,FRUIT,PANTRY,3,7,180,,FOODKEEPER,265
+oranges,Oranges,santra|malta|orange,FRUIT,FRIDGE,10,10,,,FOODKEEPER,256
+sweet-lime,Sweet lime,mosambi|mausambi,FRUIT,FRIDGE,10,10,,,FOODKEEPER,256
+lemons,Lemons and limes,nimbu|lemon|lime,FRUIT,FRIDGE,10,10,,,FOODKEEPER,256
+grapes,Grapes,angoor,FRUIT,FRIDGE,1,7,30,,FOODKEEPER,261
+papaya,Papaya,papita,FRUIT,PANTRY,3,7,180,,FOODKEEPER,265
+pineapple,Pineapple,ananas,FRUIT,PANTRY,2,4,,,MANUAL,
+watermelon,Watermelon,tarbooz,FRUIT,PANTRY,1,3,360,,FOODKEEPER,495
+muskmelon,Muskmelon,kharbooja|cantaloupe|melon,FRUIT,PANTRY,2,5,360,,FOODKEEPER,496
+pomegranate,Pomegranate,anar,FRUIT,FRIDGE,2,30,300,,FOODKEEPER,269
+guava,Guava,amrood|peru fruit,FRUIT,FRIDGE,,2,,,FOODKEEPER,262
+pears,Pears,nashpati|pear,FRUIT,FRIDGE,,3,60,,FOODKEEPER,266
+peaches,Peaches,aadu|nectarines|peach,FRUIT,FRIDGE,,3,60,,FOODKEEPER,266
+plums,Plums,aloo bukhara|plum,FRUIT,FRIDGE,,3,60,,FOODKEEPER,266
+strawberries,Strawberries,strawberry,FRUIT,FRIDGE,,2,240,,FOODKEEPER,481
+blueberries,Blueberries,blueberry,FRUIT,FRIDGE,,7,240,,FOODKEEPER,254
+kiwi,Kiwi,kiwifruit,FRUIT,FRIDGE,,3,,,FOODKEEPER,263
+avocado,Avocado,butter fruit,FRUIT,PANTRY,3,4,,,MANUAL,
+chikoo,Chikoo,sapota|sapodilla,FRUIT,PANTRY,3,5,,,MANUAL,
+custard-apple,Custard apple,sitaphal|sharifa,FRUIT,PANTRY,2,3,,,MANUAL,
+jackfruit-ripe,Ripe jackfruit,kathal fruit|phanas,FRUIT,FRIDGE,2,4,30,,MANUAL,
+litchi,Litchi,lychee|lichi,FRUIT,FRIDGE,,7,360,,FOODKEEPER,252
+jamun,Jamun,java plum|black plum,FRUIT,FRIDGE,1,3,,,MANUAL,
+coconut-whole,Coconut (whole),nariyal,FRUIT,PANTRY,21,60,,3,MANUAL,
+coconut-grated,Grated coconut,fresh coconut|nariyal bura,FRUIT,FRIDGE,,3,60,,MANUAL,
+dates,Dates,khajoor,FRUIT,PANTRY,60,360,365,,FOODKEEPER,260
+raisins,Raisins,kishmish,FRUIT,PANTRY,180,,,30,FOODKEEPER,379
+cut-fruit,Cut fruit,fruit salad|fruit chaat,FRUIT,FRIDGE,,2,,,MANUAL,
+potatoes,Potatoes,aloo|potato,VEGETABLES,PANTRY,30,7,300,,FOODKEEPER,297
+sweet-potatoes,Sweet potatoes,shakarkand|sweet potato,VEGETABLES,PANTRY,14,,,,FOODKEEPER,422
+onions,Onions,pyaz|kanda|onion,VEGETABLES,PANTRY,30,60,300,,FOODKEEPER,294
+spring-onions,Spring onions,hara pyaz|scallions|green onions,VEGETABLES,FRIDGE,,7,300,,FOODKEEPER,295
+garlic,Garlic,lahsun|lehsun,VEGETABLES,PANTRY,30,3,30,,FOODKEEPER,285
+ginger,Ginger,adrak,VEGETABLES,FRIDGE,2,14,180,,FOODKEEPER,286
+tomatoes,Tomatoes,tamatar|tomato,VEGETABLES,PANTRY,4,7,,,MANUAL,
+cherry-tomatoes,Cherry tomatoes,,VEGETABLES,PANTRY,10,5,,,FOODKEEPER,600
+green-chillies,Green chillies,hari mirch|green chilli|green chili,VEGETABLES,FRIDGE,,7,270,,FOODKEEPER,548
+capsicum,Capsicum,shimla mirch|bell pepper,VEGETABLES,FRIDGE,,4,180,,FOODKEEPER,296
+okra,Okra,bhindi|ladies finger,VEGETABLES,FRIDGE,1,2,300,,FOODKEEPER,293
+brinjal,Brinjal,baingan|eggplant|aubergine,VEGETABLES,FRIDGE,1,4,180,,FOODKEEPER,284
+cauliflower,Cauliflower,phool gobi|gobi,VEGETABLES,FRIDGE,,3,300,,FOODKEEPER,280
+cabbage,Cabbage,patta gobi|band gobi,VEGETABLES,FRIDGE,,7,300,,FOODKEEPER,278
+broccoli,Broccoli,,VEGETABLES,FRIDGE,,3,300,,FOODKEEPER,276
+carrots,Carrots,gajar|carrot,VEGETABLES,FRIDGE,,14,300,,FOODKEEPER,279
+beetroot,Beetroot,chukandar|beets,VEGETABLES,FRIDGE,1,7,180,,FOODKEEPER,274
+radish,Radish,mooli|daikon,VEGETABLES,FRIDGE,,10,,,FOODKEEPER,299
+cucumber,Cucumber,kheera|kakdi,VEGETABLES,FRIDGE,,4,,,FOODKEEPER,283
+bottle-gourd,Bottle gourd,lauki|doodhi|ghiya,VEGETABLES,FRIDGE,2,5,,,MANUAL,
+bitter-gourd,Bitter gourd,karela,VEGETABLES,FRIDGE,,4,,,MANUAL,
+ridge-gourd,Ridge gourd,turai|tori,VEGETABLES,FRIDGE,,4,,,MANUAL,
+ivy-gourd,Ivy gourd,tindora|tendli|kundru,VEGETABLES,FRIDGE,,4,,,MANUAL,
+pumpkin,Pumpkin (whole),kaddu|squash,VEGETABLES,PANTRY,30,,,3,MANUAL,
+drumstick,Drumstick,moringa pods|sahjan,VEGETABLES,FRIDGE,,5,,,MANUAL,
+green-peas,Green peas (fresh),matar|fresh peas,VEGETABLES,FRIDGE,,3,240,,FOODKEEPER,273
+french-beans,French beans,green beans|farasbi,VEGETABLES,FRIDGE,,3,240,,FOODKEEPER,273
+cluster-beans,Cluster beans,gavar|gwar phali,VEGETABLES,FRIDGE,,3,,,MANUAL,
+spinach,Spinach,palak,VEGETABLES,FRIDGE,,3,,,FOODKEEPER,291
+fenugreek-leaves,Fenugreek leaves,methi leaves|fresh methi,VEGETABLES,FRIDGE,,2,,,MANUAL,
+mustard-greens,Mustard greens,sarson saag,VEGETABLES,FRIDGE,,1,300,,FOODKEEPER,287
+coriander-leaves,Coriander leaves,dhania patta|hara dhania|cilantro,VEGETABLES,FRIDGE,,7,30,,FOODKEEPER,288
+mint-leaves,Mint leaves,pudina,VEGETABLES,FRIDGE,,7,30,,FOODKEEPER,288
+curry-leaves,Curry leaves,kadi patta|karivepaku,VEGETABLES,FRIDGE,,7,60,,MANUAL,
+lettuce,Lettuce,salad leaves,VEGETABLES,FRIDGE,,3,,,FOODKEEPER,291
+mushrooms,Mushrooms,khumb|button mushrooms,VEGETABLES,FRIDGE,,3,300,,FOODKEEPER,292
+sweet-corn,Sweet corn (on the cob),bhutta|makka,VEGETABLES,FRIDGE,,1,240,,FOODKEEPER,282
+sprouts,Bean sprouts,ankurit moong|moong sprouts,VEGETABLES,FRIDGE,,2,,,MANUAL,
+cut-vegetables,Cut vegetables,chopped vegetables,VEGETABLES,FRIDGE,,2,,,MANUAL,
+chicken-raw,Chicken (raw),murgh|raw chicken|chicken breast,MEAT_FISH,FRIDGE,,1,270,,FOODKEEPER,116
+mutton-raw,Mutton (raw),gosht|goat meat|lamb,MEAT_FISH,FRIDGE,,3,120,,FOODKEEPER,71
+beef-raw,Beef (raw),beef steak,MEAT_FISH,FRIDGE,,3,120,,FOODKEEPER,41
+pork-raw,Pork (raw),pork chops,MEAT_FISH,FRIDGE,,3,120,,FOODKEEPER,63
+minced-meat,Minced meat (raw),keema|ground meat|mince,MEAT_FISH,FRIDGE,,1,90,,FOODKEEPER,43
+fish-raw,Fish (raw),machli|fish fillet|rohu|pomfret,MEAT_FISH,FRIDGE,,1,60,,FOODKEEPER,146
+prawns-raw,Prawns (raw),jhinga|shrimp,MEAT_FISH,FRIDGE,,1,180,,FOODKEEPER,151
+sausages,Sausages (raw),chicken sausages,MEAT_FISH,FRIDGE,,1,30,,FOODKEEPER,102
+bacon,Bacon,,MEAT_FISH,FRIDGE,,7,30,7,FOODKEEPER,79
+deli-meat,Sliced deli meat,ham|salami|cold cuts,MEAT_FISH,FRIDGE,,3,30,,FOODKEEPER,184
+canned-tuna,Canned tuna,tinned tuna|tinned fish,MEAT_FISH,PANTRY,730,,,3,FOODKEEPER,372
+bread,Bread,double roti|sliced bread|pav,BAKERY,PANTRY,3,,90,,FOODKEEPER,461
+buns,Buns,burger buns|dinner rolls|ladi pav,BAKERY,PANTRY,2,5,60,,MANUAL,
+chapati,Chapati,roti|phulka,BAKERY,FRIDGE,,2,30,,MANUAL,
+paratha,Paratha (cooked),parantha,BAKERY,FRIDGE,,2,30,,MANUAL,
+naan,Naan,kulcha,BAKERY,FRIDGE,1,3,60,,MANUAL,
+tortillas,Tortillas,wraps,BAKERY,FRIDGE,3,14,60,5,MANUAL,
+cake,Cake,frosted cake|pastry,BAKERY,FRIDGE,,3,60,,MANUAL,
+muffins,Muffins,cupcakes,BAKERY,PANTRY,3,,90,,FOODKEEPER,452
+croissant,Croissants,croissant,BAKERY,PANTRY,1,4,30,,MANUAL,
+rusk,Rusk,toast biscuit,BAKERY,PANTRY,60,,,14,MANUAL,
+rice,White rice,chawal|basmati rice,GRAINS_PULSES,PANTRY,730,,,365,FOODKEEPER,338
+brown-rice,Brown rice,,GRAINS_PULSES,PANTRY,365,,,365,FOODKEEPER,339
+wheat-flour,Whole wheat flour,atta|gehu ka atta,GRAINS_PULSES,PANTRY,90,,,180,FOODKEEPER,223
+refined-flour,Refined flour,maida|all purpose flour|plain flour,GRAINS_PULSES,PANTRY,180,,,180,FOODKEEPER,222
+gram-flour,Gram flour,besan|chickpea flour,GRAINS_PULSES,PANTRY,90,180,,60,MANUAL,
+rice-flour,Rice flour,chawal ka atta,GRAINS_PULSES,PANTRY,120,,,90,MANUAL,
+millet-flour,Millet flour,bajra atta|jowar atta|ragi flour,GRAINS_PULSES,PANTRY,30,,60,,FOODKEEPER,584
+semolina,Semolina,suji|sooji|rava,GRAINS_PULSES,PANTRY,120,,,60,MANUAL,
+poha,Poha,flattened rice|chivda rice,GRAINS_PULSES,PANTRY,120,,,60,MANUAL,
+vermicelli,Vermicelli,seviyan|sevai,GRAINS_PULSES,PANTRY,180,,,90,MANUAL,
+oats,Oats,rolled oats,GRAINS_PULSES,PANTRY,360,,,180,FOODKEEPER,375
+quinoa,Quinoa,,GRAINS_PULSES,PANTRY,730,,,,FOODKEEPER,425
+pasta,Pasta (dry),macaroni|spaghetti,GRAINS_PULSES,PANTRY,730,,,365,FOODKEEPER,335
+noodles,Instant noodles,maggi|ramen,GRAINS_PULSES,PANTRY,180,,,,MANUAL,
+toor-dal,Toor dal,arhar dal|pigeon peas|tur dal,GRAINS_PULSES,PANTRY,365,,,365,FOODKEEPER,334
+moong-dal,Moong dal,mung beans|green gram,GRAINS_PULSES,PANTRY,365,365,365,,FOODKEEPER,680
+masoor-dal,Masoor dal,red lentils|lentils,GRAINS_PULSES,PANTRY,365,,,365,FOODKEEPER,334
+urad-dal,Urad dal,black gram,GRAINS_PULSES,PANTRY,365,,,365,FOODKEEPER,334
+chana-dal,Chana dal,split chickpeas|bengal gram,GRAINS_PULSES,PANTRY,365,,,365,FOODKEEPER,334
+chickpeas,Chickpeas (dry),kabuli chana|chole|garbanzo beans,GRAINS_PULSES,PANTRY,365,,,365,FOODKEEPER,333
+kidney-beans,Kidney beans (dry),rajma,GRAINS_PULSES,PANTRY,365,,,365,FOODKEEPER,333
+black-chickpeas,Black chickpeas (dry),kala chana,GRAINS_PULSES,PANTRY,365,,,365,FOODKEEPER,333
+canned-beans,Canned beans,tinned beans|baked beans|canned chickpeas,GRAINS_PULSES,PANTRY,730,,,3,FOODKEEPER,372
+soya-chunks,Soya chunks,nutri nuggets|meal maker,GRAINS_PULSES,PANTRY,730,,,90,FOODKEEPER,171
+breakfast-cereal,Breakfast cereal,cornflakes|muesli|granola,GRAINS_PULSES,PANTRY,180,,,60,FOODKEEPER,374
+idli-dosa-batter,Idli dosa batter,dosa batter|idli batter|dosa maavu,GRAINS_PULSES,FRIDGE,,3,,2,MANUAL,
+roti-dough,Roti dough,gundha atta|chapati dough,GRAINS_PULSES,FRIDGE,,1,,,MANUAL,
+biscuits,Biscuits,cookies|parle g,SNACKS,PANTRY,120,,240,,FOODKEEPER,200
+chips,Potato chips,crisps|wafers,SNACKS,PANTRY,60,,,7,FOODKEEPER,392
+namkeen,Namkeen,bhujia|sev|mixture,SNACKS,PANTRY,60,,,14,MANUAL,
+papad,Papad (uncooked),papadum|appalam,SNACKS,PANTRY,120,,,60,MANUAL,
+murukku,Murukku,chakli,SNACKS,PANTRY,21,,,14,MANUAL,
+popcorn-kernels,Popcorn kernels,makai dana,SNACKS,PANTRY,730,,,365,FOODKEEPER,389
+almonds,Almonds,badam,SNACKS,PANTRY,120,240,300,,FOODKEEPER,438
+cashews,Cashews,kaju,SNACKS,PANTRY,14,180,360,,FOODKEEPER,439
+walnuts,Walnuts,akhrot,SNACKS,PANTRY,14,270,720,,FOODKEEPER,446
+pistachios,Pistachios,pista,SNACKS,PANTRY,21,360,720,,FOODKEEPER,445
+peanuts,Peanuts,moongphali|groundnuts,SNACKS,PANTRY,28,360,720,,FOODKEEPER,442
+makhana,Makhana,fox nuts|lotus seeds,SNACKS,PANTRY,90,,,30,MANUAL,
+chocolate,Chocolate,chocolate bar,SNACKS,PANTRY,180,,,30,MANUAL,
+ladoo,Ladoo,laddu|besan ladoo,SNACKS,PANTRY,5,10,,,MANUAL,
+milk-sweets,Milk sweets,barfi|peda|rasmalai|mithai,SNACKS,FRIDGE,,3,,,MANUAL,
+gulab-jamun,Gulab jamun,rasgulla,SNACKS,FRIDGE,,5,,,MANUAL,
+samosa,Samosa (cooked),kachori,SNACKS,FRIDGE,,2,30,,MANUAL,
+tea,Tea leaves,chai patti|tea bags|green tea,BEVERAGES,PANTRY,730,,,180,FOODKEEPER,412
+coffee-ground,Ground coffee,filter coffee|coffee powder,BEVERAGES,PANTRY,730,,180,14,FOODKEEPER,541
+coffee-instant,Instant coffee,,BEVERAGES,PANTRY,365,,,60,FOODKEEPER,402
+juice-fresh,Fresh juice,fruit juice|sugarcane juice,BEVERAGES,FRIDGE,,1,,,MANUAL,
+juice-carton,Packaged juice,tetra pack juice|juice carton,BEVERAGES,PANTRY,120,120,,5,MANUAL,
+soft-drink,Soft drink,cola|soda|cold drink,BEVERAGES,PANTRY,120,120,,2,MANUAL,
+coconut-water,Coconut water (packaged),nariyal pani,BEVERAGES,PANTRY,360,,,1,FOODKEEPER,660
+plant-milk,Plant milk (carton),almond milk|soy milk|oat milk,BEVERAGES,PANTRY,90,90,,5,MANUAL,
+squash-syrup,Sherbet syrup,rooh afza|fruit squash|sharbat,BEVERAGES,PANTRY,180,,,60,MANUAL,
+cooking-oil,Cooking oil,sunflower oil|refined oil|vegetable oil,CONDIMENTS_SPICES,PANTRY,180,,,90,FOODKEEPER,227
+mustard-oil,Mustard oil,sarson ka tel,CONDIMENTS_SPICES,PANTRY,180,,,90,FOODKEEPER,227
+olive-oil,Olive oil,,CONDIMENTS_SPICES,PANTRY,180,,,90,FOODKEEPER,227
+coconut-oil,Coconut oil,nariyal tel,CONDIMENTS_SPICES,PANTRY,1095,,,,FOODKEEPER,454
+sesame-oil,Sesame oil,til ka tel|gingelly oil,CONDIMENTS_SPICES,PANTRY,730,,,180,FOODKEEPER,612
+salt,Salt,namak,CONDIMENTS_SPICES,PANTRY,1095,,,730,MANUAL,
+sugar,Sugar,cheeni|shakkar,CONDIMENTS_SPICES,PANTRY,730,,,365,MANUAL,
+jaggery,Jaggery,gur|gud|vellam,CONDIMENTS_SPICES,PANTRY,90,180,,60,MANUAL,
+honey,Honey,shahad,CONDIMENTS_SPICES,PANTRY,730,,,,FOODKEEPER,345
+turmeric-powder,Turmeric powder,haldi,CONDIMENTS_SPICES,PANTRY,730,,,730,FOODKEEPER,238
+chilli-powder,Red chilli powder,lal mirch powder|paprika,CONDIMENTS_SPICES,PANTRY,730,,,730,FOODKEEPER,232
+coriander-powder,Coriander powder,dhania powder,CONDIMENTS_SPICES,PANTRY,730,,,730,FOODKEEPER,238
+garam-masala,Garam masala,masala powder|sambar powder|curry powder,CONDIMENTS_SPICES,PANTRY,365,,,,FOODKEEPER,598
+cumin-seeds,Cumin seeds,jeera,CONDIMENTS_SPICES,PANTRY,1095,,,1095,FOODKEEPER,237
+mustard-seeds,Mustard seeds,rai|sarson seeds,CONDIMENTS_SPICES,PANTRY,1095,,,1095,FOODKEEPER,237
+black-pepper,Black pepper,kali mirch,CONDIMENTS_SPICES,PANTRY,730,,,,FOODKEEPER,469
+cardamom,Cardamom,elaichi,CONDIMENTS_SPICES,PANTRY,1095,,,1095,FOODKEEPER,237
+asafoetida,Asafoetida,hing,CONDIMENTS_SPICES,PANTRY,365,,,180,MANUAL,
+tamarind,Tamarind,imli,CONDIMENTS_SPICES,PANTRY,180,270,,90,MANUAL,
+ginger-garlic-paste,Ginger garlic paste,adrak lahsun paste,CONDIMENTS_SPICES,FRIDGE,,4,30,4,MANUAL,
+tomato-puree,Tomato puree (packaged),tomato paste|passata,CONDIMENTS_SPICES,PANTRY,270,,,3,MANUAL,
+tomato-ketchup,Tomato ketchup,ketchup|tomato sauce,CONDIMENTS_SPICES,PANTRY,365,,,180,FOODKEEPER,348
+soy-sauce,Soy sauce,soya sauce,CONDIMENTS_SPICES,PANTRY,1095,,,30,FOODKEEPER,360
+chilli-sauce,Chilli sauce,schezwan sauce|hot sauce|sriracha,CONDIMENTS_SPICES,PANTRY,365,,,180,FOODKEEPER,348
+vinegar,Vinegar,sirka,CONDIMENTS_SPICES,PANTRY,730,,,,FOODKEEPER,361
+mayonnaise,Mayonnaise,mayo,CONDIMENTS_SPICES,PANTRY,90,,,60,FOODKEEPER,350
+mustard-sauce,Mustard sauce,kasundi|dijon mustard,CONDIMENTS_SPICES,PANTRY,365,,,365,FOODKEEPER,351
+peanut-butter,Peanut butter,,CONDIMENTS_SPICES,PANTRY,180,,,60,FOODKEEPER,387
+jam,Jam,fruit preserve|marmalade,CONDIMENTS_SPICES,PANTRY,180,,,180,FOODKEEPER,347
+pickle,Pickle (Indian),achar|achaar|mango pickle,CONDIMENTS_SPICES,PANTRY,180,,,60,MANUAL,
+green-chutney,Green chutney (fresh),hari chutney|pudina chutney,CONDIMENTS_SPICES,FRIDGE,,2,30,,MANUAL,
+coconut-chutney,Coconut chutney,nariyal chutney,CONDIMENTS_SPICES,FRIDGE,,1,,,MANUAL,
+coconut-milk,Coconut milk (packaged),nariyal doodh,CONDIMENTS_SPICES,PANTRY,730,,90,4,FOODKEEPER,602
+pasta-sauce,Pasta sauce,marinara|arrabbiata,CONDIMENTS_SPICES,PANTRY,540,,,4,FOODKEEPER,359
+frozen-peas,Frozen peas,frozen matar,FROZEN,FREEZER,,3,300,,FOODKEEPER,331
+frozen-vegetables,Frozen mixed vegetables,frozen veg|frozen corn,FROZEN,FREEZER,,3,300,,FOODKEEPER,331
+frozen-fruit,Frozen fruit,frozen berries,FROZEN,FREEZER,,,300,,FOODKEEPER,315
+frozen-fries,Frozen fries,french fries|aloo tikki frozen,FROZEN,FREEZER,,,360,,FOODKEEPER,313
+frozen-paratha,Frozen paratha,ready paratha,FROZEN,FREEZER,,,90,30,MANUAL,
+frozen-pizza,Frozen pizza,,FROZEN,FREEZER,,3,360,,FOODKEEPER,571
+frozen-nuggets,Frozen chicken nuggets,chicken nuggets|frozen kebab,FROZEN,FREEZER,,,30,,FOODKEEPER,134
+ice-cream,Ice cream,kulfi|gelato,FROZEN,FREEZER,,,180,,FOODKEEPER,317
+cooked-rice,Cooked rice,pulao|biryani|fried rice,LEFTOVERS,FRIDGE,,3,30,,FOODKEEPER,174
+cooked-dal,Cooked dal,sambar|dal tadka|rajma curry,LEFTOVERS,FRIDGE,,3,30,,FOODKEEPER,174
+cooked-vegetables,Cooked vegetables,sabzi|sabji|vegetable curry,LEFTOVERS,FRIDGE,,3,30,,FOODKEEPER,174
+cooked-meat,Cooked meat curry,chicken curry|mutton curry|cooked chicken,LEFTOVERS,FRIDGE,,3,60,,FOODKEEPER,173
+cooked-fish,Cooked fish,fish curry|prawn curry,LEFTOVERS,FRIDGE,,3,30,,FOODKEEPER,148
+cooked-pasta,Cooked pasta,cooked noodles|chow mein,LEFTOVERS,FRIDGE,,3,30,,FOODKEEPER,177
+boiled-eggs,Boiled eggs,hard boiled eggs|uble ande,LEFTOVERS,FRIDGE,,7,,,FOODKEEPER,23
+soup,Soup,stock|broth|shorba|rasam,LEFTOVERS,FRIDGE,,3,60,,FOODKEEPER,193
+pizza-leftover,Leftover pizza,pizza slices,LEFTOVERS,FRIDGE,,3,30,,FOODKEEPER,175
+takeaway,Takeaway food,leftovers|restaurant food|tiffin,LEFTOVERS,FRIDGE,,3,60,,FOODKEEPER,173
+raita,Raita,,LEFTOVERS,FRIDGE,,1,,,MANUAL,
+upma,Upma,cooked poha|khichdi,LEFTOVERS,FRIDGE,,1,,,MANUAL,
+tofu,Tofu,soya paneer|bean curd,OTHER,FRIDGE,,7,150,,FOODKEEPER,168
+hummus,Hummus,,OTHER,FRIDGE,,7,,,FOODKEEPER,183
+baking-powder,Baking powder,,OTHER,PANTRY,180,,,90,FOODKEEPER,212
+baking-soda,Baking soda,meetha soda|cooking soda,OTHER,PANTRY,730,,,180,FOODKEEPER,213
+yeast,Dry yeast,khameer|instant yeast,OTHER,PANTRY,730,,180,120,FOODKEEPER,561
+corn-flour,Cornflour,corn starch|makai starch,OTHER,PANTRY,540,,,540,FOODKEEPER,220
+custard-powder,Custard powder,,OTHER,PANTRY,270,,,90,MANUAL,

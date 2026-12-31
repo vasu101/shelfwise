@@ -68,7 +68,11 @@ export function AppShell() {
           <header className="app-header">
             <h1>{title}</h1>
             <div className="app-header__actions">
-              <span aria-label="Saved on this device" className="sync-status">
+              <span
+                aria-label="Saved on this device"
+                className="sync-status"
+                role="img"
+              >
                 <HardDrive aria-hidden="true" size={17} strokeWidth={1.8} />
                 <span>Saved on this device</span>
               </span>
@@ -93,7 +97,7 @@ export function AppShell() {
                   className="route-frame"
                   exit={{ opacity: 0, y: -6 }}
                   initial={{ opacity: 0, y: 6 }}
-                  key={location.pathname}
+                  key={location.pathname.split('/')[1]}
                   transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
                 >
                   <Outlet />

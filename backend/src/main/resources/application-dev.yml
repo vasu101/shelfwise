@@ -3,3 +3,11 @@ spring:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/shelfwise}
     username: ${SPRING_DATASOURCE_USERNAME:shelfwise}
     password: ${SPRING_DATASOURCE_PASSWORD:shelfwise}
+logging:
+  pattern:
+    correlation: "[%X{requestId:-}] "
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
