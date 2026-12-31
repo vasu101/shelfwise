@@ -18,7 +18,7 @@ export function CategoryFilter({ selected, onChange }: CategoryFilterProps) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button className="h-11 rounded-md px-3" variant="outline">
+        <Button className="h-11 rounded-md border-input px-3" variant="outline">
           <SlidersHorizontal />
           Category
           {selected.length > 0 && (

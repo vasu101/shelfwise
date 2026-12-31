@@ -7,7 +7,8 @@ export const milk: CatalogItem = {
   category: 'DAIRY',
   defaultLocation: 'FRIDGE',
   pantryDays: null,
-  fridgeDays: 7,
+  // Not 7, which is the default without a catalog item.
+  fridgeDays: 5,
   freezerDays: 90,
   openedDays: 7,
   source: 'FOODKEEPER',

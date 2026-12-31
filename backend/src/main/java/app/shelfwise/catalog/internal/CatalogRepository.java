@@ -1,19 +1,15 @@
 package app.shelfwise.catalog.internal;
 
 import app.shelfwise.catalog.CatalogItem;
-import app.shelfwise.catalog.CatalogSource;
-import app.shelfwise.common.Category;
-import app.shelfwise.common.Location;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+/** Writes the {@code catalog_item} table. */
 @Repository
-public class CatalogRepository {
+class CatalogRepository {
 
   private final JdbcClient jdbc;
 
@@ -21,18 +17,7 @@ public class CatalogRepository {
     this.jdbc = jdbc;
   }
 
-  public List<CatalogItem> findAll() {
-    return jdbc.sql(
-            """
-            select id, name, aliases, category, default_location, pantry_days, fridge_days,
-                   freezer_days, opened_days, source, source_ref
-            from catalog_item
-            order by id
-            """)
-        .query(CatalogRepository::mapRow)
-        .list();
-  }
-
+  /** Inserts new rows and overwrites existing ones; rows missing from {@code items} stay. */
   void upsertAll(List<CatalogItem> items) {
     jdbc.sql(
             """
@@ -71,20 +56,5 @@ public class CatalogRepository {
     parameters.put("source", item.source().name());
     parameters.put("sourceRef", item.sourceRef());
     return parameters;
-  }
-
-  private static CatalogItem mapRow(ResultSet rs, int rowNum) throws SQLException {
-    return new CatalogItem(
-        rs.getString("id"),
-        rs.getString("name"),
-        List.of((String[]) rs.getArray("aliases").getArray()),
-        Category.valueOf(rs.getString("category")),
-        Location.valueOf(rs.getString("default_location")),
-        rs.getObject("pantry_days", Integer.class),
-        rs.getObject("fridge_days", Integer.class),
-        rs.getObject("freezer_days", Integer.class),
-        rs.getObject("opened_days", Integer.class),
-        CatalogSource.valueOf(rs.getString("source")),
-        rs.getString("source_ref"));
   }
 }

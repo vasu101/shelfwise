@@ -1,7 +1,20 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ChevronDown, Minus, Plus } from 'lucide-react'
-import { useEffect, useId, useState, type ReactNode } from 'react'
-import { Controller, useForm, useWatch } from 'react-hook-form'
+import {
+  useEffect,
+  useEffectEvent,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
+import { flushSync } from 'react-dom'
+import {
+  Controller,
+  useForm,
+  useWatch,
+  type FieldErrors,
+} from 'react-hook-form'
 import { LocationIcon } from '@/components/location-icon'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -28,7 +41,7 @@ import {
   formatMinorForInput,
   parseMinor,
 } from '@/lib/domain/money'
-import { normalize } from '@/lib/domain/text'
+import { containsPhrase } from '@/lib/domain/text'
 import {
   CATEGORIES,
   LOCATIONS,
@@ -134,6 +147,10 @@ function Field({
   )
 }
 
+/**
+ * Fields of S05. Picking a catalog item fills in category, location and expiry
+ * date; the date then follows the location until it is edited by hand.
+ */
 export function ItemForm({
   catalog,
   currency,
@@ -155,6 +172,10 @@ export function ItemForm({
   const [autoFills, setAutoFills] = useState(0)
   const [showMore, setShowMore] = useState(false)
   const [addedCount, setAddedCount] = useState(0)
+  const [saveFailed, setSaveFailed] = useState(false)
+  // Held while saving and after the last save: the form stays mounted while the
+  // sheet closes, and a second Save must not add the item again.
+  const saveLock = useRef(false)
 
   const {
     control,
@@ -203,15 +224,19 @@ export function ItemForm({
 
   const changeName = (value: string) => {
     setValue('name', value, { shouldValidate: errors.name !== undefined })
-    // "Milk 2%" is still milk; a different name no longer has its guidance.
+    // "Milk 2%" is still milk. The guidance goes once the name no longer contains
+    // a known name of the catalog item.
     const stillMatches =
       catalogItem &&
       [catalogItem.name, ...catalogItem.aliases].some((known) =>
-        normalize(value).includes(normalize(known)),
+        containsPhrase(value, known),
       )
     if (catalogItem && !stillMatches) {
       setCatalogItemId(null)
-      if (!item) setValue('category', 'OTHER')
+      // A category chosen by hand stays.
+      if (!item && getValues('category') === catalogItem.category) {
+        setValue('category', 'OTHER')
+      }
       if (!dateEdited) fillDate(null, location)
     }
   }
@@ -231,8 +256,15 @@ export function ItemForm({
     }
   }
 
-  const save = async (values: ItemFormValues) => {
-    await onSave({
+  /**
+   * Stores the item and reports whether that worked; a failure is shown in the
+   * form. Success leaves the lock held for the caller to release.
+   */
+  const save = async (values: ItemFormValues): Promise<boolean> => {
+    if (saveLock.current) return false
+    saveLock.current = true
+    setSaveFailed(false)
+    const draft: ItemDraft = {
       name: values.name,
       category: values.category,
       location: values.location,
@@ -243,31 +275,55 @@ export function ItemForm({
         values.price === '' ? null : parseMinor(values.price, currency),
       catalogItemId,
       notes: values.notes || null,
-    })
+    }
+    try {
+      await onSave(draft)
+      return true
+    } catch {
+      saveLock.current = false
+      setSaveFailed(true)
+      return false
+    }
   }
 
-  const submit = handleSubmit(
-    async (values) => {
-      await save(values)
-      onDone()
-    },
-    (invalid) => {
-      if (invalid.category || invalid.price || invalid.notes) setShowMore(true)
-    },
-  )
+  const revealHiddenErrors = (invalid: FieldErrors<ItemFormValues>) => {
+    if (invalid.category || invalid.price || invalid.notes) {
+      // Rendered at once, because the form focuses the first invalid field next.
+      flushSync(() => setShowMore(true))
+    }
+  }
 
-  const submitAndAddAnother = handleSubmit(async (values) => {
-    await save(values)
-    reset(blankValues(values.location, addedOn))
-    setCatalogItemId(null)
-    setDateEdited(false)
-    setAddedCount((count) => count + 1)
-  })
+  const submit = () =>
+    handleSubmit(async (values) => {
+      if (await save(values)) onDone()
+    }, revealHiddenErrors)()
+
+  const submitAndAddAnother = () =>
+    handleSubmit(async (values) => {
+      if (!(await save(values))) return
+      reset(blankValues(values.location, addedOn))
+      setCatalogItemId(null)
+      setDateEdited(false)
+      setAddedCount((count) => count + 1)
+      saveLock.current = false
+    }, revealHiddenErrors)()
 
   // reset() unregisters the fields until the next render, so focus after it.
   useEffect(() => {
     if (addedCount > 0) setFocus('name')
   }, [addedCount, setFocus])
+
+  // A new item left open past midnight is added on the new day, so a suggested
+  // date moves with it.
+  const followNewDay = useEffectEvent(() => {
+    if (!item && !dateEdited) fillDate(catalogItem, location)
+  })
+  const shownAddedOn = useRef(addedOn)
+  useEffect(() => {
+    if (shownAddedOn.current === addedOn) return
+    shownAddedOn.current = addedOn
+    followNewDay()
+  }, [addedOn])
 
   const dateHint = dateEdited ? null : catalogItem && suggestion.basis ? (
     <>
@@ -276,14 +332,17 @@ export function ItemForm({
       {catalogItem.source === 'FOODKEEPER' && ' · USDA FoodKeeper'}
     </>
   ) : name.trim() && touchedFields.name ? (
-    'No storage guidance for this item. Check the date.'
+    'No storage guidance used. Check the date.'
   ) : null
 
   return (
     <form
       className="flex min-h-0 flex-1 flex-col"
       noValidate
-      onSubmit={(event) => void submit(event)}
+      onSubmit={(event) => {
+        event.preventDefault()
+        void submit()
+      }}
     >
       <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 pt-1 pb-5 md:px-6">
         <Field
@@ -299,6 +358,7 @@ export function ItemForm({
                 aria-describedby={describedBy('name')}
                 aria-invalid={errors.name !== undefined}
                 catalog={catalog}
+                defaultOpen={initialName !== undefined}
                 id={fieldId('name')}
                 onBlur={field.onBlur}
                 onPick={pickCatalogItem}
@@ -529,16 +589,21 @@ export function ItemForm({
       </div>
 
       <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] md:px-6">
+        {saveFailed && (
+          <p className="w-full text-sm text-destructive" role="alert">
+            Couldn’t save this item. Try again.
+          </p>
+        )}
         <p aria-live="polite" className="mr-auto">
           {addedCount > 0 && (
-            <span className="rounded-full bg-muted px-3 py-1 text-sm font-medium tabular-nums">
+            <span className="rounded-full bg-muted px-2 py-1 text-sm whitespace-nowrap sm:px-3 font-medium tabular-nums">
               {addedCount} added
             </span>
           )}
         </p>
         {!item && (
           <Button
-            className="h-11 rounded-md px-4"
+            className="h-11 rounded-md px-3 sm:px-4"
             disabled={isSubmitting}
             onClick={() => void submitAndAddAnother()}
             type="button"
@@ -548,7 +613,7 @@ export function ItemForm({
           </Button>
         )}
         <Button
-          className="h-11 rounded-md px-6"
+          className="h-11 rounded-md px-4 sm:px-6"
           disabled={isSubmitting}
           type="submit"
         >

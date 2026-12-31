@@ -13,7 +13,7 @@ const STYLES: Record<
     pill: 'bg-fresh text-signal-foreground',
     bar: 'fill-fresh',
   },
-  soon: { Icon: Clock, pill: 'bg-soon text-signal-foreground', bar: 'fill-soon' },
+  soon: { Icon: Clock, pill: 'bg-soon text-signal-foreground', bar: 'fill-soon-bar' },
   today: {
     Icon: AlarmClock,
     pill: 'bg-today text-signal-foreground',
@@ -32,6 +32,7 @@ type FreshnessBadgeProps = {
   leadDays: number
 }
 
+/** Days left as icon, text and colour, over a bar of the remaining shelf life (docs/03 §3.3). */
 export function FreshnessBadge({
   addedOn,
   expiresOn,

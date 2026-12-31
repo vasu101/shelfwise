@@ -17,6 +17,8 @@ RUN ./mvnw -q -DskipTests package
 
 FROM eclipse-temurin:25-jre
 WORKDIR /app
+RUN useradd --system --no-create-home shelfwise
 COPY --from=backend-build /app/target/shelfwise-*.jar app.jar
+USER shelfwise
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

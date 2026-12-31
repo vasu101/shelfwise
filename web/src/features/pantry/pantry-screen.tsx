@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Plus, Refrigerator, Search } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   useLocation,
   useNavigate,
@@ -23,6 +23,7 @@ import { ItemSheet } from '@/features/item-editor/item-sheet'
 import { listCatalog } from '@/lib/db/catalog'
 import { getActiveItem, listActiveItems } from '@/lib/db/items'
 import { getSettings } from '@/lib/db/meta'
+import { useOpenDatabase } from '@/lib/db/use-open-database'
 import { LOCATION_LABELS } from '@/lib/domain/labels'
 import { LOCATIONS } from '@/lib/domain/types'
 import { CategoryFilter } from './category-filter'
@@ -40,9 +41,14 @@ type SheetState = { inApp?: boolean; name?: string } | null
 
 /** S04. Filters and open sheets live in the URL. */
 export function PantryScreen() {
+  useOpenDatabase()
   const navigate = useNavigate()
   const { id: editId } = useParams()
-  const { state } = useLocation() as { state: SheetState }
+  const { key, pathname, state } = useLocation() as {
+    key: string
+    pathname: string
+    state: SheetState
+  }
   const [params, setParams] = useSearchParams()
   const filters = readFilters(params)
 
@@ -62,12 +68,12 @@ export function PantryScreen() {
         else next.delete(key)
         return next
       },
-      { replace: true },
+      { replace: true, state },
     )
   }
 
   // The field updates at once and the URL follows. A change to the URL that
-  // didn't come from the field (a link, Clear filters) resets the field.
+  // didn't come from the field (Back, a link) resets the field.
   const [search, setSearch] = useState(filters.q)
   const [urlQ, setUrlQ] = useState(filters.q)
   const [pushedQ, setPushedQ] = useState(filters.q)
@@ -78,12 +84,14 @@ export function PantryScreen() {
       setSearch(filters.q)
     }
   }
+  const commitSearch = () => {
+    // During the exit animation the URL already belongs to the next tab.
+    if (search === pushedQ || !pathname.startsWith('/pantry')) return
+    setPushedQ(search)
+    setFilter('q', search)
+  }
   useEffect(() => {
-    if (search === pushedQ) return
-    const timer = setTimeout(() => {
-      setPushedQ(search)
-      setFilter('q', search)
-    }, SEARCH_DEBOUNCE_MS)
+    const timer = setTimeout(commitSearch, SEARCH_DEBOUNCE_MS)
     return () => clearTimeout(timer)
   })
 
@@ -98,11 +106,32 @@ export function PantryScreen() {
     navigate(listPath(true), { state: { inApp: true, name } })
 
   // Back closes a sheet we opened; a sheet opened by URL has no entry behind it.
-  const closeSheet = () =>
-    state?.inApp ? navigate(-1) : navigate(listPath(false), { replace: true })
+  // Closing twice (Save, then Escape) must not go back twice.
+  const closedKey = useRef<string>(null)
+  useEffect(() => {
+    // Browser Forward returns to the entry of a closed sheet and opens it again.
+    if (closedKey.current === key) closedKey.current = null
+  }, [key])
+  const closeSheet = () => {
+    if (closedKey.current === key) return
+    closedKey.current = key
+    void (state?.inApp
+      ? navigate(-1)
+      : navigate(listPath(false), { replace: true }))
+  }
+  const addButtonRef = useRef<HTMLButtonElement>(null)
 
+  const editing = editItem && editItem.id === editId ? editItem : undefined
   const adding = !editId && params.get('add') === '1'
   const query = filters.q.trim()
+  const isFiltered = filters.location !== null || filters.categories.length > 0
+
+  const clearFilters = () => {
+    const next = new URLSearchParams(params)
+    next.delete('loc')
+    next.delete('cat')
+    setParams(next, { replace: true })
+  }
 
   let content = null
   if (items && catalog && settings) {
@@ -119,6 +148,7 @@ export function PantryScreen() {
               Add item
             </Button>
           }
+          body="Add what you have to see what to use first."
           title="Your shelves are empty"
         />
       )
@@ -127,7 +157,7 @@ export function PantryScreen() {
         <EmptyState
           Icon={Search}
           action={
-            query ? (
+            query && !isFiltered ? (
               <Button
                 className="h-auto min-h-11 max-w-full rounded-md px-5 whitespace-normal wrap-anywhere"
                 onClick={() => openAdd(query)}
@@ -137,15 +167,20 @@ export function PantryScreen() {
             ) : (
               <Button
                 className="h-11 rounded-md px-5"
-                onClick={() => navigate('/pantry', { replace: true })}
+                onClick={clearFilters}
                 variant="outline"
               >
                 Clear filters
               </Button>
             )
           }
+          body={
+            isFiltered
+              ? 'Try another location or category.'
+              : 'Check the spelling, or add it now.'
+          }
           title={
-            query
+            query && !isFiltered
               ? `No “${query}” in your pantry`
               : 'Nothing matches these filters'
           }
@@ -189,6 +224,8 @@ export function PantryScreen() {
         <Input
           aria-label="Search your pantry"
           className="h-11 rounded-md pl-10 md:text-base"
+          // Leaving the field for a row or button must not lose the last keystrokes.
+          onBlur={commitSearch}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search"
           type="search"
@@ -256,6 +293,7 @@ export function PantryScreen() {
 
       <Button
         aria-label="Add item"
+        ref={addButtonRef}
         className="sticky bottom-[calc(92px+env(safe-area-inset-bottom))] z-3 size-14 self-end rounded-full shadow-lg md:bottom-6"
         onClick={() => openAdd()}
       >
@@ -263,11 +301,11 @@ export function PantryScreen() {
       </Button>
 
       <ItemSheet
+        fallbackFocusRef={addButtonRef}
         initialName={state?.name}
-        key={editId ?? 'add'}
-        item={editItem ?? undefined}
-        onClose={() => void closeSheet()}
-        open={adding || (editId !== undefined && editItem != null)}
+        item={editing}
+        onClose={closeSheet}
+        open={adding || editing !== undefined}
       />
     </div>
   )
