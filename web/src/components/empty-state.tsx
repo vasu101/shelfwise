@@ -8,6 +8,7 @@ type EmptyStateProps = {
   action: ReactNode
 }
 
+/** Fills a screen that has nothing to list. `action` is its one primary action. */
 export function EmptyState({ Icon, title, body, action }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center gap-4 px-4 py-16 text-center">

@@ -12,6 +12,8 @@ public final class DefaultExpiryRule {
   private DefaultExpiryRule() {}
 
   /**
+   * Suggests an expiry date. Locations without guidance use the item's default location.
+   *
    * @param item the matching catalog item, or null if there is none
    */
   public static LocalDate expiresOn(

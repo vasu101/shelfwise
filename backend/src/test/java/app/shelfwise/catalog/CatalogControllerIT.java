@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import app.shelfwise.IntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -23,6 +24,7 @@ class CatalogControllerIT {
   @Autowired MockMvc mvc;
   @Autowired CatalogService service;
   @Autowired JsonMapper json;
+  @Autowired JdbcClient jdbc;
 
   @Test
   void catalog_withoutETag_returnsVersionItemsAndETag() throws Exception {
@@ -80,5 +82,21 @@ class CatalogControllerIT {
     mvc.perform(get("/api/v1/catalog").header("If-None-Match", "\"000000000000\""))
         .andExpect(status().isOk())
         .andExpect(header().string("ETag", '"' + service.version() + '"'));
+  }
+
+  @Test
+  void catalog_rowOnlyInTheDatabase_isNotServed() throws Exception {
+    jdbc.sql(
+            """
+            insert into catalog_item (id, name, category, default_location, fridge_days, source)
+            values ('retired', 'Retired', 'OTHER', 'FRIDGE', 1, 'MANUAL')
+            """)
+        .update();
+    try {
+      mvc.perform(get("/api/v1/catalog"))
+          .andExpect(jsonPath("$.items[?(@.id == 'retired')]").isEmpty());
+    } finally {
+      jdbc.sql("delete from catalog_item where id = 'retired'").update();
+    }
   }
 }

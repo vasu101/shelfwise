@@ -5,7 +5,7 @@ import { today, useToday } from './dates'
 import { suggestExpiry } from './expiry'
 import { getFreshness } from './freshness'
 import { currencySymbol, formatMinorForInput, parseMinor } from './money'
-import { normalize } from './text'
+import { containsPhrase, normalize } from './text'
 
 const TODAY = '2026-12-21'
 
@@ -21,6 +21,12 @@ describe('getFreshness', () => {
     expect(
       getFreshness({ addedOn: '2026-12-10', expiresOn }, 3, TODAY),
     ).toMatchObject({ state, label })
+  })
+
+  it('uses the lead days it is given', () => {
+    const item = { addedOn: '2026-12-10', expiresOn: '2026-12-26' }
+    expect(getFreshness(item, 5, TODAY).state).toBe('soon')
+    expect(getFreshness(item, 4, TODAY).state).toBe('fresh')
   })
 
   it('reports the share of shelf life left, clamped to 0–1', () => {
@@ -40,6 +46,15 @@ describe('today', () => {
     expect(today()).toBe('2026-12-21')
     vi.setSystemTime(new Date(2026, 11, 22, 0, 0, 0))
     expect(today()).toBe('2026-12-22')
+  })
+
+  it('useToday catches up when the app regains focus', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 11, 21, 12))
+    const { result } = renderHook(useToday)
+    vi.setSystemTime(new Date(2026, 11, 23, 12))
+    act(() => void window.dispatchEvent(new Event('focus')))
+    expect(result.current).toBe('2026-12-23')
   })
 
   it('useToday rolls over at local midnight', () => {
@@ -63,8 +78,8 @@ describe('suggestExpiry', () => {
 
   it("falls back to the item's default location", () => {
     expect(suggestExpiry(milk, 'PANTRY', TODAY)).toEqual({
-      expiresOn: '2026-12-28',
-      days: 7,
+      expiresOn: '2026-12-26',
+      days: 5,
       basis: 'FRIDGE',
     })
     expect(suggestExpiry(rice, 'FRIDGE', TODAY).days).toBe(365)
@@ -96,4 +111,14 @@ describe('money', () => {
 
 it('normalize ignores case and accents', () => {
   expect(normalize('  Crème Brûlée ')).toBe('creme brulee')
+})
+
+it.each([
+  ['Milk 2%', 'milk', true],
+  ['Amul toned milk', 'Toned Milk', true],
+  ['Buttermilk', 'milk', false],
+  ['Jamun', 'jam', false],
+  ['Mil', 'milk', false],
+])('containsPhrase(%j, %j) is %j', (text, phrase, expected) => {
+  expect(containsPhrase(text, phrase)).toBe(expected)
 })

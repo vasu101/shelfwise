@@ -18,7 +18,7 @@ sour-cream,Sour cream,,DAIRY,FRIDGE,,10,,5,MANUAL,
 cheddar-cheese,Cheddar cheese,hard cheese|cheese block|gouda,DAIRY,FRIDGE,,180,180,21,FOODKEEPER,3
 cheese-slices,Cheese slices,processed cheese|cheese singles,DAIRY,FRIDGE,,21,,,FOODKEEPER,6
 mozzarella,Mozzarella,pizza cheese,DAIRY,FRIDGE,,14,90,5,MANUAL,
-parmesan,Parmesan,parmigiano|grated parmesan,DAIRY,FRIDGE,,180,180,21,FOODKEEPER,3
+parmesan,Parmesan,parmigiano,DAIRY,FRIDGE,,180,180,21,FOODKEEPER,3
 feta,Feta,,DAIRY,FRIDGE,,21,,5,MANUAL,
 cream-cheese,Cream cheese,,DAIRY,FRIDGE,,14,,,FOODKEEPER,10
 ricotta,Ricotta,,DAIRY,FRIDGE,,14,,7,FOODKEEPER,490
@@ -156,7 +156,7 @@ makhana,Makhana,fox nuts|lotus seeds,SNACKS,PANTRY,90,,,30,MANUAL,
 chocolate,Chocolate,chocolate bar,SNACKS,PANTRY,180,,,30,MANUAL,
 ladoo,Ladoo,laddu|besan ladoo,SNACKS,PANTRY,5,10,,,MANUAL,
 milk-sweets,Milk sweets,barfi|peda|rasmalai|mithai,SNACKS,FRIDGE,,3,,,MANUAL,
-gulab-jamun,Gulab jamun,rasgulla,SNACKS,FRIDGE,,5,,,MANUAL,
+gulab-jamun,Gulab jamun,,SNACKS,FRIDGE,,5,,,MANUAL,
 samosa,Samosa (cooked),kachori,SNACKS,FRIDGE,,2,30,,MANUAL,
 tea,Tea leaves,chai patti|tea bags|green tea,BEVERAGES,PANTRY,730,,,180,FOODKEEPER,412
 coffee-ground,Ground coffee,filter coffee|coffee powder,BEVERAGES,PANTRY,730,,180,14,FOODKEEPER,541
@@ -207,7 +207,7 @@ frozen-fruit,Frozen fruit,frozen berries,FROZEN,FREEZER,,,300,,FOODKEEPER,315
 frozen-fries,Frozen fries,french fries|aloo tikki frozen,FROZEN,FREEZER,,,360,,FOODKEEPER,313
 frozen-paratha,Frozen paratha,ready paratha,FROZEN,FREEZER,,,90,30,MANUAL,
 frozen-pizza,Frozen pizza,,FROZEN,FREEZER,,3,360,,FOODKEEPER,571
-frozen-nuggets,Frozen chicken nuggets,chicken nuggets|frozen kebab,FROZEN,FREEZER,,,30,,FOODKEEPER,134
+frozen-nuggets,Frozen chicken nuggets,chicken nuggets|frozen kebab,FROZEN,FREEZER,,1,30,,FOODKEEPER,134
 ice-cream,Ice cream,kulfi|gelato,FROZEN,FREEZER,,,180,,FOODKEEPER,317
 cooked-rice,Cooked rice,pulao|biryani|fried rice,LEFTOVERS,FRIDGE,,3,30,,FOODKEEPER,174
 cooked-dal,Cooked dal,sambar|dal tadka|rajma curry,LEFTOVERS,FRIDGE,,3,30,,FOODKEEPER,174

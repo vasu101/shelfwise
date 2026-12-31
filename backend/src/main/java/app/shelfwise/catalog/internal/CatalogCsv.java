@@ -13,6 +13,8 @@ import java.util.List;
 /**
  * The curated catalog file and its version. The format is deliberately plain: one row per line,
  * comma-separated, aliases separated by {@code |}, empty means null, no quoting.
+ *
+ * @param version first 12 hexadecimal characters of the SHA-256 of the file
  */
 public record CatalogCsv(String version, List<CatalogItem> items) {
 
@@ -23,6 +25,12 @@ public record CatalogCsv(String version, List<CatalogItem> items) {
   private static final int COLUMNS = HEADER.split(",").length;
   private static final int VERSION_LENGTH = 12;
 
+  /**
+   * Parses the whole file.
+   *
+   * @throws IllegalArgumentException if the header or any row is invalid; the message quotes the
+   *     row
+   */
   static CatalogCsv parse(byte[] content) {
     List<String> lines = new String(content, StandardCharsets.UTF_8).lines().toList();
     if (lines.isEmpty() || !lines.getFirst().equals(HEADER)) {

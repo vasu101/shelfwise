@@ -15,6 +15,8 @@ type NameComboboxProps = Omit<
   onValueChange: (value: string) => void
   onPick: (item: CatalogItem) => void
   onBlur: () => void
+  /** Shows suggestions for the initial value without waiting for typing. */
+  defaultOpen?: boolean
 }
 
 /** Free-text name field with catalog suggestions. */
@@ -24,11 +26,12 @@ export function NameCombobox({
   onValueChange,
   onPick,
   onBlur,
+  defaultOpen = false,
   className,
   ...props
 }: NameComboboxProps) {
   const listId = useId()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(defaultOpen)
   const [active, setActive] = useState(0)
 
   const suggestions = open ? suggestCatalogItems(catalog, value) : []
@@ -41,7 +44,15 @@ export function NameCombobox({
   }
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (!expanded || event.nativeEvent.isComposing) return
+    if (event.nativeEvent.isComposing) return
+    if (!expanded) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        setActive(0)
+        setOpen(true)
+      }
+      return
+    }
     const count = suggestions.length
     switch (event.key) {
       case 'ArrowDown':

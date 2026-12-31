@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { X } from 'lucide-react'
-import { useRef } from 'react'
+import { useRef, useState, type RefObject } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -21,6 +21,8 @@ type ItemSheetProps = {
   /** Edits this item; adds a new one when omitted. */
   item?: PantryItem
   initialName?: string
+  /** Receives focus on close when the control that opened the sheet is gone. */
+  fallbackFocusRef: RefObject<HTMLElement | null>
 }
 
 /** S05: a bottom sheet on phones and a centred dialog from `md`. */
@@ -29,37 +31,55 @@ export function ItemSheet({
   onClose,
   item,
   initialName,
+  fallbackFocusRef,
 }: ItemSheetProps) {
   const today = useToday()
   const catalog = useLiveQuery(listCatalog)
   const settings = useLiveQuery(getSettings)
   const openerRef = useRef<Element | null>(null)
 
+  // Each opening gets its own dialog and form, even while the last one is still
+  // sliding out, and a closing sheet keeps showing the item it was opened for.
+  const [shown, setShown] = useState({ open: false, item, opening: 0 })
+  if (open !== shown.open || (open && item?.id !== shown.item?.id)) {
+    setShown({
+      open,
+      item: open ? item : shown.item,
+      opening: open ? shown.opening + 1 : shown.opening,
+    })
+  }
+  const shownItem = shown.item
+
   const save = async (draft: ItemDraft) => {
-    if (item) await updateItem(item.id, draft)
+    if (shownItem) await updateItem(shownItem.id, draft)
     else await addItem(draft)
   }
 
   return (
     <Sheet
+      key={shown.opening}
       onOpenChange={(next) => {
         if (!next) onClose()
       }}
       open={open && catalog !== undefined && settings !== undefined}
     >
+      {/* The easing approximates the `sheet` spring of docs/03 §5, which doesn't overshoot. */}
       <SheetContent
         aria-describedby={undefined}
-        className="max-h-[92dvh] gap-0 text-base data-[side=bottom]:rounded-t-3xl md:data-[side=bottom]:inset-auto md:data-[side=bottom]:top-1/2 md:data-[side=bottom]:left-1/2 md:data-[side=bottom]:w-[calc(100%-3rem)] md:data-[side=bottom]:max-w-[560px] md:data-[side=bottom]:-translate-x-1/2 md:data-[side=bottom]:-translate-y-1/2 md:data-[side=bottom]:rounded-3xl md:data-[side=bottom]:border md:data-[side=bottom]:data-open:slide-in-from-bottom-0"
+        className="max-h-[92dvh] gap-0 text-base duration-320 ease-[cubic-bezier(0.2,0.8,0.2,1)] data-[side=bottom]:rounded-t-3xl md:data-[side=bottom]:inset-auto md:data-[side=bottom]:top-1/2 md:data-[side=bottom]:left-1/2 md:data-[side=bottom]:w-[calc(100%-3rem)] md:data-[side=bottom]:max-w-[560px] md:data-[side=bottom]:-translate-x-1/2 md:data-[side=bottom]:-translate-y-1/2 md:data-[side=bottom]:rounded-3xl md:data-[side=bottom]:border md:duration-120 md:data-[side=bottom]:data-open:slide-in-from-bottom-0 md:data-open:zoom-in-98 md:data-[side=bottom]:data-closed:slide-out-to-bottom-0 md:data-closed:zoom-out-98"
         // The sheet is opened by URL, so Radix has no trigger to return focus to.
         onCloseAutoFocus={(event) => {
           event.preventDefault()
-          if (openerRef.current instanceof HTMLElement) {
-            openerRef.current.focus()
-          }
+          const opener = openerRef.current
+          const canReturn =
+            opener instanceof HTMLElement &&
+            opener.isConnected &&
+            opener !== document.body
+          ;(canReturn ? opener : fallbackFocusRef.current)?.focus()
         }}
         onOpenAutoFocus={(event) => {
           openerRef.current = document.activeElement
-          if (!item && event.currentTarget instanceof HTMLElement) {
+          if (!shownItem && event.currentTarget instanceof HTMLElement) {
             event.preventDefault()
             event.currentTarget
               .querySelector<HTMLElement>('[role="combobox"]')
@@ -81,7 +101,7 @@ export function ItemSheet({
       >
         <div className="flex items-center justify-between py-3 pr-2 pl-4 md:pr-4 md:pl-6">
           <SheetTitle className="font-display text-[22px]/7 font-semibold">
-            {item ? 'Edit item' : 'Add item'}
+            {shownItem ? 'Edit item' : 'Add item'}
           </SheetTitle>
           <SheetClose asChild>
             <Button
@@ -95,11 +115,11 @@ export function ItemSheet({
         </div>
         {catalog && settings && (
           <ItemForm
-            addedOn={item?.addedOn ?? today}
+            addedOn={shownItem?.addedOn ?? today}
             catalog={catalog}
             currency={settings.currency}
             initialName={initialName}
-            item={item}
+            item={shownItem}
             onDone={onClose}
             onSave={save}
             today={today}

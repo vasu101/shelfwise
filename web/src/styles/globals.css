@@ -4,7 +4,18 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/fraunces";
 
-@custom-variant dark (&:is(.dark *));
+/* `dark:` follows the same rule as the tokens below: the system theme unless
+   <html> has an explicit `light` or `dark` class. */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   color-scheme: light;
@@ -29,10 +40,13 @@
   --accent-foreground: oklch(0.22 0.02 150);
   --destructive: oklch(0.56 0.19 25);
   --border: oklch(0.91 0.01 95);
-  --input: oklch(0.91 0.01 95);
+  /* Darker than --border: the outline is all that marks a field, so it needs 3:1. */
+  --input: oklch(0.65 0.01 95);
   --ring: oklch(0.48 0.11 155);
   --fresh: oklch(0.62 0.13 150);
   --soon: oklch(0.80 0.14 85);
+  /* The remaining-life bar has no text on it and needs 3:1 against --muted. */
+  --soon-bar: oklch(0.62 0.14 85);
   --today: oklch(0.70 0.16 55);
   --expired: oklch(0.57 0.19 25);
   --signal-foreground: oklch(0.22 0.02 150);
@@ -61,10 +75,11 @@
   --accent-foreground: oklch(0.95 0.01 95);
   --destructive: oklch(0.66 0.18 25);
   --border: oklch(0.30 0.012 160);
-  --input: oklch(0.30 0.012 160);
+  --input: oklch(0.515 0.012 160);
   --ring: oklch(0.74 0.12 155);
   --fresh: oklch(0.70 0.13 150);
   --soon: oklch(0.80 0.13 85);
+  --soon-bar: var(--soon);
   --today: oklch(0.74 0.15 55);
   --expired: oklch(0.66 0.18 25);
   --signal-foreground: oklch(0.18 0.012 160);
@@ -89,10 +104,11 @@
     --accent-foreground: oklch(0.95 0.01 95);
     --destructive: oklch(0.66 0.18 25);
     --border: oklch(0.30 0.012 160);
-    --input: oklch(0.30 0.012 160);
+    --input: oklch(0.515 0.012 160);
     --ring: oklch(0.74 0.12 155);
     --fresh: oklch(0.70 0.13 150);
     --soon: oklch(0.80 0.13 85);
+    --soon-bar: var(--soon);
     --today: oklch(0.74 0.15 55);
     --expired: oklch(0.66 0.18 25);
     --signal-foreground: oklch(0.18 0.012 160);
@@ -120,6 +136,7 @@
   --color-ring: var(--ring);
   --color-fresh: var(--fresh);
   --color-soon: var(--soon);
+  --color-soon-bar: var(--soon-bar);
   --color-today: var(--today);
   --color-expired: var(--expired);
   --color-signal-foreground: var(--signal-foreground);
